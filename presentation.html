@@ -1,26 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Big Data Analytics Project - Presentation</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap');
+
         /* Base Styling */
-        body, html {
+        body,
+        html {
             margin: 0;
             padding: 0;
             width: 100%;
             height: 100%;
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
-            color: #2d3748;
-            overflow: hidden; /* Prevent scrolling */
-            font-size: 15px; /* Decreased base font size */
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background: linear-gradient(135deg, #0b101e 0%, #1a2333 100%);
+            color: #e2e8f0;
+            overflow: hidden;
+            /* Prevent scrolling */
+            font-size: 16px;
         }
 
         /* Slide Container */
         .slide {
-            display: none; /* Hidden by default */
+            display: none;
+            /* Hidden by default */
             width: 100vw;
             height: 100vh;
             flex-direction: column;
@@ -30,184 +36,249 @@
         }
 
         .slide.active {
-            display: flex; /* Show only the active slide */
+            display: flex;
+            /* Show only the active slide */
+            animation: slideIn 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
         }
 
-        /* Content Card */
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.98);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Content Card - Glassmorphism */
         .content-box {
-            width: 85%; /* Make it wider */
+            width: 85%;
             max-width: 1400px;
-            height: 75vh; /* Fixed height so all slides are exactly the same size */
+            height: 75vh;
             min-height: 550px;
             display: flex;
             flex-direction: column;
-            background-color: #ffffff;
-            padding: 40px 60px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0,0,0,0.03);
-            border-left: 10px solid #3182ce; /* Modern left accent instead of top */
-            border-radius: 12px;
+            background-color: rgba(15, 23, 42, 0.65);
+            /* Dark semi-transparent */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 50px 70px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 12px solid #00f2fe;
+            /* Vibrant Cyan accent */
+            border-radius: 20px;
             z-index: 10;
-            overflow-y: auto; /* Prevent cut-off on very small screens */
+            overflow-y: auto;
+            /* Prevent cut-off on very small screens */
         }
 
         /* Typography */
         h1 {
-            color: #2b6cb0;
-            font-size: 3rem;
+            color: #ffffff;
+            font-size: 4rem;
             margin-top: 0;
             margin-bottom: 20px;
             font-weight: 700;
-            letter-spacing: -0.5px;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         h2 {
-            color: #2c5282;
-            font-size: 2.2rem;
+            color: #4facfe;
+            font-size: 2.8rem;
             margin-top: 0;
-            margin-bottom: 25px;
-            border-bottom: 2px solid #edf2f7;
-            padding-bottom: 15px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
             font-weight: 600;
         }
 
-        p, li {
-            font-size: 1.25rem; /* Decreased from 1.5em, prevents compounding by using rem */
-            line-height: 1.6;
-            color: #4a5568;
+        p,
+        li {
+            font-size: 1.35rem;
+            line-height: 1.7;
+            color: #cbd5e1;
         }
 
         ul {
-            margin-top: 15px;
-            margin-bottom: 25px;
-            padding-left: 30px;
+            margin-top: 20px;
+            margin-bottom: 30px;
+            padding-left: 35px;
         }
 
         li {
-            margin-bottom: 14px;
+            margin-bottom: 18px;
+        }
+
+        li::marker {
+            color: #00f2fe;
         }
 
         /* Prevent nested lists from having massive fonts */
         li li {
-            font-size: 1.15rem; /* Specifically target nested list items */
-            color: #718096;
-            margin-bottom: 10px;
-            margin-top: 8px;
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 12px;
+            margin-top: 10px;
         }
 
         strong {
-            color: #2d3748;
+            color: #f8fafc;
             font-weight: 600;
         }
 
         code {
-            background-color: #edf2f7;
-            padding: 2px 6px;
-            border-radius: 4px;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
             font-family: 'Fira Code', Consolas, 'Courier New', monospace;
             font-size: 0.9em;
-            color: #c53030;
+            color: #38bdf8;
         }
 
         /* Slide 1 Specifics */
         .subtitle {
-            font-size: 1.8rem;
-            color: #718096;
-            margin-bottom: 40px;
-            font-weight: 500;
+            font-size: 2.2rem;
+            color: #94a3b8;
+            margin-bottom: 50px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
         .presented-by {
-            font-size: 1.2rem;
+            font-size: 1.35rem;
             line-height: 1.8;
-            color: #4a5568;
+            color: #cbd5e1;
             margin-top: 40px;
-            border-top: 1px solid #edf2f7;
-            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
             display: inline-block;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 30px 50px;
+            border-radius: 12px;
         }
 
         /* Slide 7 Specifics */
         .code-block {
-            background-color: #edf2f7;
-            padding: 5px 12px;
-            border-radius: 6px;
+            background-color: rgba(15, 23, 42, 0.8);
+            padding: 8px 15px;
+            border-radius: 8px;
             font-family: 'Fira Code', Consolas, 'Courier New', monospace;
-            font-size: 1rem;
-            margin-bottom: 3px;
-            color: #2b6cb0;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #bae6fd;
             font-weight: 500;
-            border: 1px solid #e2e8f0;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
         }
 
         .code-desc {
-            font-size: 1rem;
-            color: #718096;
+            font-size: 1.05rem;
+            color: #94a3b8;
             margin-top: 0;
-            margin-bottom: 8px;
-            padding-left: 20px;
+            margin-bottom: 12px;
+            padding-left: 25px;
             position: relative;
+            font-style: italic;
         }
-        
+
         .code-desc::before {
             content: "↳";
             position: absolute;
-            left: 0;
-            color: #a0aec0;
+            left: 5px;
+            color: #00f2fe;
         }
 
         .compact-list {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 2px;
+            gap: 6px;
         }
 
         /* Navigation Overlays */
-        .nav-left, .nav-right {
+        .nav-left,
+        .nav-right {
             position: absolute;
             top: 0;
             bottom: 0;
-            width: 10%;
+            width: 8%;
             cursor: pointer;
-            z-index: 5;
-            transition: background 0.3s ease;
+            z-index: 50;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+        }
+
+        .nav-left:hover,
+        .nav-right:hover {
+            opacity: 1;
         }
 
         .nav-left:hover {
-            background: linear-gradient(to right, rgba(0,0,0,0.03), transparent);
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.4), transparent);
         }
 
         .nav-right:hover {
-            background: linear-gradient(to left, rgba(0,0,0,0.03), transparent);
+            background: linear-gradient(to left, rgba(0, 0, 0, 0.4), transparent);
         }
 
-        .nav-left { left: 0; }
-        .nav-right { right: 0; }
+        .nav-left {
+            left: 0;
+        }
+
+        .nav-right {
+            right: 0;
+        }
+
+        .nav-icon {
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.7);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+        }
 
         /* Slide Counter */
         .slide-counter {
             position: absolute;
-            bottom: 30px;
-            right: 40px;
-            font-size: 1.1rem;
-            color: #a0aec0;
+            bottom: 35px;
+            right: 50px;
+            font-size: 1.2rem;
+            color: #e2e8f0;
             font-weight: 600;
-            background: #ffffff;
-            padding: 5px 15px;
-            border-radius: 20px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 20;
         }
     </style>
 </head>
+
 <body>
 
     <!-- Click navigation areas -->
-    <div class="nav-left" onclick="prevSlide()" title="Click to go to Previous Slide"></div>
-    <div class="nav-right" onclick="nextSlide()" title="Click to go to Next Slide"></div>
+    <div class="nav-left" onclick="prevSlide()" title="Click to go to Previous Slide">
+        <div class="nav-icon">❮</div>
+    </div>
+    <div class="nav-right" onclick="nextSlide()" title="Click to go to Next Slide">
+        <div class="nav-icon">❯</div>
+    </div>
 
     <!-- Slide 1: Title Slide -->
     <div class="slide active" id="slide1">
         <div class="content-box" style="text-align: center; justify-content: center;">
-            <h1>AI PPT Generator</h1>
+            <h1>Sales Data Analysis using Apache Spark</h1>
             <div class="subtitle">Big Data Analytics Project</div>
             <div class="presented-by">
                 <strong>Presented by:</strong><br><br>
@@ -223,12 +294,18 @@
     <div class="slide" id="slide2">
         <div class="content-box">
             <h2>Introduction</h2>
-            <p style="margin-bottom: 25px;">Welcome to our comprehensive overview bridging modern data processing technologies with actionable commercial pipelines. This presentation maps out the core methodologies adopted by our team to seamlessly extract robust intelligence from complex transaction logs.</p>
+            <p style="margin-bottom: 25px;">Welcome to our comprehensive overview bridging modern data processing
+                technologies with actionable commercial pipelines. This presentation maps out the core methodologies
+                adopted by our team to seamlessly extract robust intelligence from complex transaction logs.</p>
             <ul>
-                <li><strong>Project Overview:</strong> This project demonstrates building a full, robust pipeline dedicated to processing large datasets using Apache Spark frameworks.</li>
-                <li><strong>Data Focus:</strong> It focuses heavily on efficiently handling and manipulating massive-scale tabular sales datasets parsed from realistic retail enterprise environments.</li>
-                <li><strong>Primary Goals:</strong> The core purpose encompasses cleaning messy logs, executing heavy groupings in parallel, and analyzing results to reliably reveal profitable business insights.</li>
-                <li><strong>Scalability Test:</strong> A key secondary achievement involves proving that this precise setup effectively scales linearly as input data records multiply exponentially over time.</li>
+                <li><strong>Project Overview:</strong> This project demonstrates building a full, robust pipeline
+                    dedicated to processing large datasets using Apache Spark frameworks.</li>
+                <li><strong>Data Focus:</strong> It focuses heavily on efficiently handling and manipulating
+                    massive-scale tabular sales datasets parsed from realistic retail enterprise environments.</li>
+                <li><strong>Primary Goals:</strong> The core purpose encompasses cleaning messy logs, executing heavy
+                    groupings in parallel, and analyzing results to reliably reveal profitable business insights.</li>
+                <li><strong>Scalability Test:</strong> A key secondary achievement involves proving that this precise
+                    setup effectively scales linearly as input data records multiply exponentially over time.</li>
             </ul>
         </div>
         <div class="slide-counter">2 / 10</div>
@@ -238,13 +315,20 @@
     <div class="slide" id="slide3">
         <div class="content-box">
             <h2>About Big Data</h2>
-            <p style="margin-bottom: 25px;">Standard calculation engines are inherently inadequate when confronting modern informational traffic. The study of Big Data formally encompasses advanced operations spanning programmatic capture, decentralized storage, rapid curation, and reliable scaling visualizations.</p>
+            <p style="margin-bottom: 25px;">Standard calculation engines are inherently inadequate when confronting
+                modern informational traffic. The study of Big Data formally encompasses advanced operations spanning
+                programmatic capture, decentralized storage, rapid curation, and reliable scaling visualizations.</p>
             <ul>
-                <li><strong>Definition:</strong> Big Data formally identifies massive, unstructured datasets that cannot be queried or calculated via standard relational systems without failing.</li>
-                <li><strong>Volume:</strong> Emphasizes the astronomical physical scale of collected information, often bridging entirely across cloud terabytes or local petabytes.</li>
-                <li><strong>Velocity:</strong> Quantifies the aggressive, continuous speed at which raw data is being passively generated by consumers and systematically acquired by servers.</li>
-                <li><strong>Variety:</strong> Represents the frustrating reality that ingestion sources rarely match, frequently merging distinct structured tables with entirely raw, unstructured text.</li>
-                <li><strong>Impact & Value:</strong> Mastering these complex pillars allows corporations to uncover hidden behavioral trends, turning vast server costs into high-margin predictive profitability.</li>
+                <li><strong>Definition:</strong> Big Data formally identifies massive, unstructured datasets that cannot
+                    be queried or calculated via standard relational systems without failing.</li>
+                <li><strong>Volume:</strong> Emphasizes the astronomical physical scale of collected information, often
+                    bridging entirely across cloud terabytes or local petabytes.</li>
+                <li><strong>Velocity:</strong> Quantifies the aggressive, continuous speed at which raw data is being
+                    passively generated by consumers and systematically acquired by servers.</li>
+                <li><strong>Variety:</strong> Represents the frustrating reality that ingestion sources rarely match,
+                    frequently merging distinct structured tables with entirely raw, unstructured text.</li>
+                <li><strong>Impact & Value:</strong> Mastering these complex pillars allows corporations to uncover
+                    hidden behavioral trends, turning vast server costs into high-margin predictive profitability.</li>
             </ul>
         </div>
         <div class="slide-counter">3 / 10</div>
@@ -254,13 +338,21 @@
     <div class="slide" id="slide4">
         <div class="content-box">
             <h2>Why Apache Spark</h2>
-            <p style="margin-bottom: 25px;">Engineers globally have abandoned traditional serial scripting in favor of distributed big data architecture. Apache Spark has comfortably emerged as the absolute industry standard for orchestrating massive parallel workloads rapidly.</p>
+            <p style="margin-bottom: 25px;">Engineers globally have abandoned traditional serial scripting in favor of
+                distributed big data architecture. Apache Spark has comfortably emerged as the absolute industry
+                standard for orchestrating massive parallel workloads rapidly.</p>
             <ul>
-                <li><strong>Fast Processing:</strong> Spark acts as an entirely unified engine specifically engineered to push analytical querying to lightning-fast execution speeds.</li>
-                <li><strong>Distributed Networking:</strong> Instead of relying on a single powerful machine, it intelligently partitions tasks across dozens of interconnected, cheaper nodes simultaneously.</li>
-                <li><strong>In-Memory Computation:</strong> By intelligently caching intermediate variables directly in active RAM, Spark avoids sluggish physical disk reads, achieving 100x performance boots over Hadoop.</li>
-                <li><strong>Developer Friendly:</strong> Despite its intimidating backbone, it natively binds Python (via PySpark), Java, and SQL interfaces, enabling immediate productivity for data scientists.</li>
-                <li><strong>Fault Tolerance:</strong> If a computing node crashes mid-operation, the ecosystem automatically recovers partial progress without silently corrupting your output fields.</li>
+                <li><strong>Fast Processing:</strong> Spark acts as an entirely unified engine specifically engineered
+                    to push analytical querying to lightning-fast execution speeds.</li>
+                <li><strong>Distributed Networking:</strong> Instead of relying on a single powerful machine, it
+                    intelligently partitions tasks across dozens of interconnected, cheaper nodes simultaneously.</li>
+                <li><strong>In-Memory Computation:</strong> By intelligently caching intermediate variables directly in
+                    active RAM, Spark avoids sluggish physical disk reads, achieving 100x performance boots over Hadoop.
+                </li>
+                <li><strong>Developer Friendly:</strong> Despite its intimidating backbone, it natively binds Python
+                    (via PySpark), Java, and SQL interfaces, enabling immediate productivity for data scientists.</li>
+                <li><strong>Fault Tolerance:</strong> If a computing node crashes mid-operation, the ecosystem
+                    automatically recovers partial progress without silently corrupting your output fields.</li>
             </ul>
         </div>
         <div class="slide-counter">4 / 10</div>
@@ -270,16 +362,25 @@
     <div class="slide" id="slide5">
         <div class="content-box">
             <h2>Dataset Used</h2>
-            <p style="margin-bottom: 25px;">Before we can derive conclusions, we must secure reliable sourcing. We opted to evaluate a dense, multi-faceted retail export that closely mimics the logistical hurdles seen within Fortune 500 supply chain divisions.</p>
+            <p style="margin-bottom: 25px;">Before we can derive conclusions, we must secure reliable sourcing. We opted
+                to evaluate a dense, multi-faceted retail export that closely mimics the logistical hurdles seen within
+                Fortune 500 supply chain divisions.</p>
             <ul>
-                <li><strong>Dataset Name:</strong> The core foundation of our analytical pipeline relies entirely on the robust <code>train.csv</code> regional bulk export file.</li>
-                <li><strong>Internal Nature:</strong> This spans a wide temporal range representing verified point-of-sale transactions, consumer details, and shipment metrics spanning multiple fiscal years.</li>
+                <li><strong>Dataset Name:</strong> The core foundation of our analytical pipeline relies entirely on the
+                    robust <code>train.csv</code> regional bulk export file.</li>
+                <li><strong>Internal Nature:</strong> This spans a wide temporal range representing verified
+                    point-of-sale transactions, consumer details, and shipment metrics spanning multiple fiscal years.
+                </li>
                 <li><strong>Critical Columns Included:</strong>
                     <ul>
-                        <li><strong>Order details:</strong> Specific associative Order IDs, time-stamped transaction dates, and preferred logistical shipping velocities.</li>
-                        <li><strong>Product insights:</strong> Broad product Categories, exact sub-categories, and unique alphanumeric product tracking identifiers.</li>
-                        <li><strong>Financials:</strong> Decimal-exact net sales values, accurately recorded gross profit margins, and base purchased volume quantities.</li>
-                        <li><strong>Location data:</strong> Participating distinct customer demographics covering regional boundaries, state tracking, and local city zones.</li>
+                        <li><strong>Order details:</strong> Specific associative Order IDs, time-stamped transaction
+                            dates, and preferred logistical shipping velocities.</li>
+                        <li><strong>Product insights:</strong> Broad product Categories, exact sub-categories, and
+                            unique alphanumeric product tracking identifiers.</li>
+                        <li><strong>Financials:</strong> Decimal-exact net sales values, accurately recorded gross
+                            profit margins, and base purchased volume quantities.</li>
+                        <li><strong>Location data:</strong> Participating distinct customer demographics covering
+                            regional boundaries, state tracking, and local city zones.</li>
                     </ul>
                 </li>
             </ul>
@@ -291,12 +392,22 @@
     <div class="slide" id="slide6">
         <div class="content-box">
             <h2>Tools & Technologies</h2>
-            <p style="margin-bottom: 25px;">Selecting the correct operational stack is just as imperative as analyzing correctly. Our toolkit minimizes unnecessary technological bloat while maximizing overall computational resilience and execution clarity.</p>
+            <p style="margin-bottom: 25px;">Selecting the correct operational stack is just as imperative as analyzing
+                correctly. Our toolkit minimizes unnecessary technological bloat while maximizing overall computational
+                resilience and execution clarity.</p>
             <ul>
-                <li><strong>Apache Spark Framework:</strong> The ultimate heavy-lifter. This acts as our foundational distributed analytics framework used purely for its top-tier parallel execution capability spanning our massive tables.</li>
-                <li><strong>Python Programming (PySpark API):</strong> Deployed as the core scripting language bridging our human logic to Spark's raw backend. Python provides unparalleled readability for maintaining highly complex manipulation scripts.</li>
-                <li><strong>Jupyter & Terminal Executions:</strong> Standard interfaces utilized securely to host, execute, and locally debug our batch jobs before finalizing the output generation loops natively.</li>
-                <li><strong>Standard Big Data Formatting:</strong> Recognizing and optimizing local file wrappers (like CSVs), enabling the fastest ingestion protocols directly compatible with Spark's lazy evaluation engines.</li>
+                <li><strong>Apache Spark Framework:</strong> The ultimate heavy-lifter. This acts as our foundational
+                    distributed analytics framework used purely for its top-tier parallel execution capability spanning
+                    our massive tables.</li>
+                <li><strong>Python Programming (PySpark API):</strong> Deployed as the core scripting language bridging
+                    our human logic to Spark's raw backend. Python provides unparalleled readability for maintaining
+                    highly complex manipulation scripts.</li>
+                <li><strong>Jupyter & Terminal Executions:</strong> Standard interfaces utilized securely to host,
+                    execute, and locally debug our batch jobs before finalizing the output generation loops natively.
+                </li>
+                <li><strong>Standard Big Data Formatting:</strong> Recognizing and optimizing local file wrappers (like
+                    CSVs), enabling the fastest ingestion protocols directly compatible with Spark's lazy evaluation
+                    engines.</li>
             </ul>
         </div>
         <div class="slide-counter">6 / 10</div>
@@ -306,31 +417,39 @@
     <div class="slide" id="slide7">
         <div class="content-box" style="padding-top: 35px; padding-bottom: 20px;">
             <h2 style="margin-bottom: 20px;">Main Commands</h2>
-            
+
             <div class="compact-list">
                 <div class="code-block">spark.read.csv("train.csv", header=True, inferSchema=True)</div>
-                <p class="code-desc">→ Loads the CSV dataset into a Spark DataFrame, automatically detecting column data types.</p>
+                <p class="code-desc">→ Loads the CSV dataset into a Spark DataFrame, automatically detecting column data
+                    types.</p>
 
                 <div class="code-block">df.show()</div>
-                <p class="code-desc">→ Extablishes the first 20 rows of the DataFrame formatted as a neat table in the console.</p>
+                <p class="code-desc">→ Extablishes the first 20 rows of the DataFrame formatted as a neat table in the
+                    console.</p>
 
                 <div class="code-block">df.printSchema()</div>
-                <p class="code-desc">→ Prints the structural blueprint of the data, showing all column names and their exact formats.</p>
+                <p class="code-desc">→ Prints the structural blueprint of the data, showing all column names and their
+                    exact formats.</p>
 
                 <div class="code-block">df.select("Sales")</div>
-                <p class="code-desc">→ Specifically isolates and extracts the 'Sales' column to focus solely on that metric.</p>
+                <p class="code-desc">→ Specifically isolates and extracts the 'Sales' column to focus solely on that
+                    metric.</p>
 
                 <div class="code-block">df.filter(df["Sales"] > 1000)</div>
-                <p class="code-desc">→ Filters out transactions, retaining only those rows where the total sales value strictly exceeds 1000.</p>
+                <p class="code-desc">→ Filters out transactions, retaining only those rows where the total sales value
+                    strictly exceeds 1000.</p>
 
                 <div class="code-block">df.groupBy("Category").sum("Sales")</div>
-                <p class="code-desc">→ Groups data by product category and calculates the total aggregated sum of sales for each segment.</p>
+                <p class="code-desc">→ Groups data by product category and calculates the total aggregated sum of sales
+                    for each segment.</p>
 
                 <div class="code-block">df.withColumn()</div>
-                <p class="code-desc">→ Allows for the creation of a brand new feature column based on calculations of existing ones.</p>
+                <p class="code-desc">→ Allows for the creation of a brand new feature column based on calculations of
+                    existing ones.</p>
 
                 <div class="code-block">df.dropna()</div>
-                <p class="code-desc">→ Purges the dataset by completely removing any rows that contain missing or null values.</p>
+                <p class="code-desc">→ Purges the dataset by completely removing any rows that contain missing or null
+                    values.</p>
             </div>
         </div>
         <div class="slide-counter">7 / 10</div>
@@ -340,13 +459,22 @@
     <div class="slide" id="slide8">
         <div class="content-box">
             <h2>Workflow</h2>
-            <p style="margin-bottom: 25px;">Success in Big Data relies on following a rigorous, unyielding operational workflow. An incorrectly staged pipeline step will silently introduce cascading errors; hence we meticulously designed our logic gates sequentially.</p>
+            <p style="margin-bottom: 25px;">Success in Big Data relies on following a rigorous, unyielding operational
+                workflow. An incorrectly staged pipeline step will silently introduce cascading errors; hence we
+                meticulously designed our logic gates sequentially.</p>
             <ul>
-                <li><strong>Data Loading phase:</strong> The Spark context binds and streams the chaotic raw CSV arrays directly into an organized, distributed memory DataFrame.</li>
-                <li><strong>Pre-Cleaning operations:</strong> Extraneous noise is scrubbed carefully; we systematically detect, log, and purge any rows containing null placeholders or corrupted string literals.</li>
-                <li><strong>Column Transformation:</strong> Foundational integers are generated by explicitly casting data types. Often, entirely new aggregated columns are engineered by mutating combined metrics.</li>
-                <li><strong>Query Application:</strong> Following transformation, we unleash heavy grouping aggregations, applying strict data filters and chained calculations to calculate regional trends dynamically.</li>
-                <li><strong>Output Validation:</strong> The finalized arrays are successfully materialized from lazy-state evaluation, printed for manual developer review, and optionally parsed into clean exports.</li>
+                <li><strong>Data Loading phase:</strong> The Spark context binds and streams the chaotic raw CSV arrays
+                    directly into an organized, distributed memory DataFrame.</li>
+                <li><strong>Pre-Cleaning operations:</strong> Extraneous noise is scrubbed carefully; we systematically
+                    detect, log, and purge any rows containing null placeholders or corrupted string literals.</li>
+                <li><strong>Column Transformation:</strong> Foundational integers are generated by explicitly casting
+                    data types. Often, entirely new aggregated columns are engineered by mutating combined metrics.</li>
+                <li><strong>Query Application:</strong> Following transformation, we unleash heavy grouping
+                    aggregations, applying strict data filters and chained calculations to calculate regional trends
+                    dynamically.</li>
+                <li><strong>Output Validation:</strong> The finalized arrays are successfully materialized from
+                    lazy-state evaluation, printed for manual developer review, and optionally parsed into clean
+                    exports.</li>
             </ul>
         </div>
         <div class="slide-counter">8 / 10</div>
@@ -356,12 +484,20 @@
     <div class="slide" id="slide9">
         <div class="content-box">
             <h2>Results</h2>
-            <p style="margin-bottom: 25px;">Upon the conclusion of the automated script execution, our raw, uninterpretable log file was successfully transformed into an executive-ready package containing strictly verified strategic insights.</p>
+            <p style="margin-bottom: 25px;">Upon the conclusion of the automated script execution, our raw,
+                uninterpretable log file was successfully transformed into an executive-ready package containing
+                strictly verified strategic insights.</p>
             <ul>
-                <li><strong>Execution Consistency:</strong> Despite the large memory footprint, our cluster parsed the sales data rapidly without crashing, proving robust systemic stability.</li>
-                <li><strong>Dataset Quality:</strong> We conclusively established improved data quality by exporting a pristine final dataframe demonstrably free from its original inconsistencies.</li>
-                <li><strong>Trend Discovery:</strong> Concrete analytical metrics were isolated perfectly, notably pinpointing maximum peak geographic sales regions and defining the highest margin retail products.</li>
-                <li><strong>Organizational Readiness:</strong> The refined outcome is exceptionally valuable; the simplified tables are formatted to be instantly plugged into corporate decision matrix architectures and automated KPI monitors.</li>
+                <li><strong>Execution Consistency:</strong> Despite the large memory footprint, our cluster parsed the
+                    sales data rapidly without crashing, proving robust systemic stability.</li>
+                <li><strong>Dataset Quality:</strong> We conclusively established improved data quality by exporting a
+                    pristine final dataframe demonstrably free from its original inconsistencies.</li>
+                <li><strong>Trend Discovery:</strong> Concrete analytical metrics were isolated perfectly, notably
+                    pinpointing maximum peak geographic sales regions and defining the highest margin retail products.
+                </li>
+                <li><strong>Organizational Readiness:</strong> The refined outcome is exceptionally valuable; the
+                    simplified tables are formatted to be instantly plugged into corporate decision matrix architectures
+                    and automated KPI monitors.</li>
             </ul>
         </div>
         <div class="slide-counter">9 / 10</div>
@@ -371,12 +507,22 @@
     <div class="slide" id="slide10">
         <div class="content-box">
             <h2>Conclusion</h2>
-            <p style="margin-bottom: 25px;">This initiative highlights the monumental shift from traditional analytical barriers to unrestricted big data freedom. Utilizing the correct architectural paradigms prevents massive data floods from overwhelming modern businesses.</p>
+            <p style="margin-bottom: 25px;">This initiative highlights the monumental shift from traditional analytical
+                barriers to unrestricted big data freedom. Utilizing the correct architectural paradigms prevents
+                massive data floods from overwhelming modern businesses.</p>
             <ul>
-                <li><strong>Pipeline Efficiency Verified:</strong> It strictly confirmed that Apache Spark drastically outperforms generic local computational tools when manipulating high-volume tabular information natively.</li>
-                <li><strong>True Applicability:</strong> The overall project effectively mimics authentic challenges—proving that our cleaning techniques solve legitimate enterprise data handling requirements practically.</li>
-                <li><strong>Acquired Capabilities:</strong> Navigating this logic established highly critical developmental abilities involving massive file extraction, programmatic transformation, and structural schema management.</li>
-                <li><strong>Visionary Expansion:</strong> Future implementations will easily pipe this resulting table straight into Tableau's dynamic visual interfaces or directly route it as training data for Machine Learning classification algorithms.</li>
+                <li><strong>Pipeline Efficiency Verified:</strong> It strictly confirmed that Apache Spark drastically
+                    outperforms generic local computational tools when manipulating high-volume tabular information
+                    natively.</li>
+                <li><strong>True Applicability:</strong> The overall project effectively mimics authentic
+                    challenges—proving that our cleaning techniques solve legitimate enterprise data handling
+                    requirements practically.</li>
+                <li><strong>Acquired Capabilities:</strong> Navigating this logic established highly critical
+                    developmental abilities involving massive file extraction, programmatic transformation, and
+                    structural schema management.</li>
+                <li><strong>Visionary Expansion:</strong> Future implementations will easily pipe this resulting table
+                    straight into Tableau's dynamic visual interfaces or directly route it as training data for Machine
+                    Learning classification algorithms.</li>
             </ul>
         </div>
         <div class="slide-counter">10 / 10</div>
@@ -389,7 +535,7 @@
         function showSlide(index) {
             // Remove active class from all slides
             slides.forEach(slide => slide.classList.remove('active'));
-            
+
             // Add active class to target slide
             slides[index].classList.add('active');
         }
@@ -409,7 +555,7 @@
         }
 
         // Keyboard navigation setup
-        document.addEventListener('keydown', function(event) {
+        document.addEventListener('keydown', function (event) {
             if (event.key === 'ArrowRight') {
                 nextSlide();
             } else if (event.key === 'ArrowLeft') {
@@ -418,4 +564,5 @@
         });
     </script>
 </body>
+
 </html>
