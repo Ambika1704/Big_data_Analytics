@@ -1,0 +1,25 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+env/
+.venv/
+.env
+
+# PySpark and Local Storage
+spark-warehouse/
+metastore_db/
+derby.log
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+
+# Datasets
+# If your train.csv is very large (over 50-100MB), GitHub will reject it. 
+# Uncomment the line below to stop git from tracking datasets.
+# data/*.csv
