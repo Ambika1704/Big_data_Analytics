@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Data Analysis - Big Data Analytics Project</title>
+  <style>
+    :root {
+      --bg-a: #ffffff;
+      --bg-b: #f4f4f5;
+      --text: #18181b;
+      --muted: #71717a;
+      --line: rgba(0, 0, 0, 0.08);
+      --badge-text: #27272a;
+      --panel: #ffffff;
+      --accent: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background-color: #fafafa;
+      background-image: 
+        radial-gradient(ellipse at 95% -10%, rgba(124, 58, 237, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at -5% 110%, rgba(37, 99, 235, 0.06) 0%, transparent 50%);
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      padding: 60px 80px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide.active > * {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    /* Fixed Top Right Numbering */
+    .slide-number {
+      position: absolute;
+      top: 40px;
+      right: 60px;
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-align: right;
+    }
+
+    /* Top Section */
+    .top-section {
+      width: 100%;
+      max-width: 1200px;
+      text-align: center;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+
+    .sub-caption {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(36px, 4vw, 46px);
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.03em;
+    }
+
+    /* Layout / Content Blocks */
+    .content-area {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+      width: 100%;
+      max-width: 1200px;
+      padding-bottom: 30px;
+    }
+
+    .ppt-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      width: 100%;
+    }
+
+    .ppt-block {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 32px 36px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    .ppt-block.full {
+      width: 100%;
+    }
+
+    .ppt-block h3 {
+      margin: 0 0 16px 0;
+      font-size: 21px; 
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .ppt-block p.code-box {
+      font-family: monospace; 
+      background: #f4f4f5; 
+      padding: 20px; 
+      border-radius: 8px; 
+      border: 1px solid var(--line);
+      font-size: 16px;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .ppt-list {
+      margin: 0;
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ppt-list li {
+      font-size: 17px; 
+      line-height: 1.6;
+      color: var(--badge-text);
+    }
+
+    .ppt-list li strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Navigation Zones */
+    .nav-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 20vw;
+      z-index: 10;
+      cursor: pointer;
+    }
+    .nav-zone.left { left: 0; }
+    .nav-zone.right { right: 0; }
+
+    @media (max-width: 1100px) {
+      .slide {
+        padding: 40px;
+      }
+      .ppt-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+
+    <!-- Slide 01 -->
+    <section class="slide active">
+      <div class="slide-number">01 / 09</div>
+      <div class="top-section">
+        <span class="sub-caption">BIG DATA ANALYTICS PROJECT</span>
+        <h1 class="title">Sales Data Analysis</h1>
+      </div>
+      <div class="content-area">
+        <div class="ppt-block full">
+          <h3>Project Objective</h3>
+          <ul class="ppt-list">
+            <li>Analyze the <strong>train.csv</strong> sales dataset using Apache Spark.</li>
+            <li>Find clear trends and patterns in customer sales data.</li>
+            <li>Build a simple and fast data cleaning pipeline.</li>
+          </ul>
+        </div>
+        <div class="ppt-grid-2">
+          <div class="ppt-block">
+            <h3>Core Tools Used</h3>
+            <ul class="ppt-list">
+              <li><strong>Framework:</strong> Apache Spark.</li>
+              <li><strong>Language:</strong> Python (PySpark).</li>
+            </ul>
+          </div>
+          <div class="ppt-block">
+            <h3>Key Outputs</h3>
+            <ul class="ppt-list">
+              <li>Error-free, cleaned feature sets.</li>
+              <li>Sales performance summaries and metrics.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 02 -->
+    <section class="slide">
+      <div class="slide-number">02 / 09</div>
+      <div class="top-section">
+        <span class="sub-caption">PROJECT SCOPE</span>
+        <h1 class="title">Managing Large Sales Data with Analytics</h1>
+      </div>
+      <div class="content-area">
+        <div class="ppt-grid-2">
+          <div class="ppt-block">
+            <h3>The Problem</h3>
+            <ul class="ppt-list">
+              <li>Large datasets are difficult to handle manually.</li>
+              <li>Manual analysis misses hard-to-see sales trends.</li>
+              <li>Standard spreadsheet tools are slow and inefficient.</li>
+            </ul>
+          </div>
+          <div class="ppt-block">
+            <h3>The Solution / Goals</h3>
+            <ul class="ppt-list">
+              <li>Identify hidden trends using data analysis.</li>
+              <li>Automate data processing using Apache Spark.</li>
+              <li>Generate structured insights for decision-making.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 03 (Was Slide 06) -->
+    <section class="slide">
+      <div class="slide-number">03 / 09</div>
+      <div class="top-section">
+        <span class="sub-caption">BIG DATA TOOLS</span>
+        <h1 class="title">Why Apache Spark?</h1>
+      </div>
+      <div class="content-area">
+        <div class="ppt-grid-2">
+          <div class="ppt-block">
+            <h3>Why Spark</h3>
+            <ul class="ppt-list">
+              <li>Handles large-scale data efficiently.</li>
+              <li>Faster processing using in-memory computation.</li>
+              <li>Highly suitable for big data analytics.</li>
+            </ul>
+          </div>
+          <div class="ppt-block">
+            <h3>Advantages</h3>
+            <ul class="ppt-list">
+              <li>High speed and performance.</li>
+              <li>Scalable (easily works with large datasets).</li>
+              <li>Supports multiple languages (Python, Java, etc.).</li>
+              <li>Fault-tolerant system.</li>
+            </ul>
+          </div>
+          <div class="ppt-block">
+            <h3>Disadvantages</h3>
+            <ul class="ppt-list">
+              <li>Requires more computer memory mapping.</li>
+              <li>Complex initial setup for beginners.</li>
+              <li>Not ideal for very small datasets.</li>
+            </ul>
+          </div>
+          <div class="ppt-block">
+            <h3>Installation Steps</h3>
+            <ul class="ppt-list">
+              <li>Install Java (JDK 1.8 required).</li>
+              <li>Install Python 3.x.</li>
+              <li>Install PySpark using the pip command.</li>
+              <li>Verify installation using a SparkSession test.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 04 (Was Slide 03) -->
+    <section class="slide">
+      <div class="slide-number">04 / 09</div>
+      <div class="top-section">
+        <span class="sub-caption">DATA SOURCE</span>
+        <h1 class="title">Train.csv Foundation</h1>
+      </div>
+      <div class="content-area">
+        <div class="ppt-grid-2">
+          <div class="ppt-block">
+            <h3>File Contents</h3>
+            <ul class="ppt-list">
+              <li>A structured CSV spreadsheet file.</li>
+              <li>Thousands of rows with daily sales records.</li>
+              <li>Loads easily directly into PySpark.</li>
+            </ul>
+          </div>
+          <div class="ppt-block">
+            <h3>Key Data Fields</h3>
+            <ul class="ppt-list">
+              <li>Customer details and geographical region.</li>
+              <li>Product names and specific categories.</li>
+              <li>Total sales prices and exact order dates.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 05 (Was Slide 04) -->
+    <section class="slide">
+      <div class="slide-number">05 / 09</div>
+      <div class="top-section">
+        <span class="sub-caption">PREPARATION</span>
+        <h1 class="title">Data Cleaning Steps</h1>
+      </div>
+      <div class="content-area">
+        <div class="ppt-grid-2">
+          <div class="ppt-block">
+            <h3>Actions Taken</h3>
+            <ul class="ppt-list">
+              <li>Removed empty columns that were not needed.</li>
+              <li>Fixed missing values and deleted double entries.</li>
+              <li>Converted text dates into real standard date formats.</li>
+            </ul>
+          </div>
+          <div class="ppt-block">
+            <h3>Benefits of Cleaning</h3>
+            <ul class="ppt-list">
+              <li>Made processing faster and completely error-free.</li>
+              <li>Ensured our final calculations are mathematically accurate.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 06 (Was Slide 07) -->
+    <section class="slide">
+      <div class="slide-number">06 / 09</div>
+      <div class="top-section">
+        <span class="sub-caption">SPARK BASICS</span>
+        <h1 class="title">Core Spark Commands</h1>
+      </div>
+      <div class="content-area">
+        <div class="ppt-grid-2">
+          <div class="ppt-block">
+            <h3>Data Management</h3>
+            <ul class="ppt-list">
+              <li><strong>createDataFrame():</strong> Loads data into a Spark table.</li>
+              <li><strong>df.show():</strong> Prints the top rows on the screen.</li>
+              <li><strong>df.printSchema():</strong> Checks data types (text, numbers, dates).</li>
+            </ul>
+          </div>
+          <div class="ppt-block">
+            <h3>Filtering & Inspection</h3>
+            <ul class="ppt-list">
+              <li><strong>df.filter():</strong> Keeps only specific rows (e.g., specific dates).</li>
+              <li><strong>df.count():</strong> Counts total rows to ensure no data is lost.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 07 (Was Slide 08) -->
+    <section class="slide">
+      <div class="slide-number">07 / 09</div>
+      <div class="top-section">
+        <span class="sub-caption">PROCESS FLOW</span>
+        <h1 class="title">Data Pipeline Execution</h1>
+      </div>
+      <div class="content-area">
+        <div class="ppt-grid-2">
+          <div class="ppt-block">
+            <h3>1. Cleaning & Null Handling</h3>
+            <ul class="ppt-list">
+              <li>Dropped unused 'Row ID' and 'Postal Code' columns.</li>
+              <li>Replaced empty numericals with 0 and strings with 'Unknown'.</li>
+            </ul>
+          </div>
+          <div class="ppt-block">
+            <h3>2. Feature Engineering</h3>
+            <ul class="ppt-list">
+              <li>Parsed 'Order Date' to extract separate Year, Month, and Day.</li>
+              <li>Calculated 'shipping_days' dynamically using PySpark datediff.</li>
+            </ul>
+          </div>
+          <div class="ppt-block">
+            <h3>3. Encoding Variables</h3>
+            <ul class="ppt-list">
+              <li>Applied <strong>StringIndexer</strong> to map text categories into numbers.</li>
+              <li>Utilized <strong>OneHotEncoder</strong> to establish categorical array matrices.</li>
+            </ul>
+          </div>
+          <div class="ppt-block">
+            <h3>4. Assembly Pipeline</h3>
+            <ul class="ppt-list">
+              <li>Used <strong>VectorAssembler</strong> to bind all inputs into a single 'features' vector.</li>
+              <li>Built a unified PySpark ML Pipeline to orchestrate all logical stages.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 08 (Was Slide 09) -->
+    <section class="slide">
+      <div class="slide-number">08 / 09</div>
+      <div class="top-section">
+        <span class="sub-caption">OUTPUT RESULT</span>
+        <h1 class="title">Evaluating the Results</h1>
+      </div>
+      <div class="content-area">
+        <div class="ppt-grid-2">
+          <div class="ppt-block" style="padding: 24px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <h3 style="margin-bottom: 12px; font-size: 19px;">Category Sales Output</h3>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 16px; border-radius: 8px; text-align: left; font-family: monospace; font-size: 13px; width: 100%; overflow-x: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.15); line-height: 1.4; white-space: pre;">
++---------------+-----------------+
+|       Category|       sum(Sales)|
++---------------+-----------------+
+|Office Supplies|705422.3340000043|
+|      Furniture|728377.2037000003|
+|     Technology|827455.8729999973|
++---------------+-----------------+
+            </div>
+            <p style="margin-top: 12px; font-size: 13px; color: var(--muted);">PySpark terminal output showing sum of sales by Category.</p>
+          </div>
+          <div class="ppt-block" style="padding: 24px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <h3 style="margin-bottom: 12px; font-size: 19px;">Final Feature Vector</h3>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 16px; border-radius: 8px; text-align: left; font-family: monospace; font-size: 13px; width: 100%; overflow-x: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.15); line-height: 1.4; white-space: pre;">
++--------------------+-------+
+|            features|  Sales|
++--------------------+-------+
+|(35,[2,4,8,11,15,...|  14.56|
+|(35,[0,4,7,12,24,...| 787.53|
+|(35,[0,5,10,11,14...| 18.648|
+|(35,[0,5,10,13,17...|178.384|
+|(35,[0,4,10,12,21...| 283.92|
++--------------------+-------+
+only showing top 5 rows
+            </div>
+            <p style="margin-top: 12px; font-size: 13px; color: var(--muted);">Sparse ML-ready vector combining numeric and encoded variables.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 09 (Was Slide 10) -->
+    <section class="slide">
+      <div class="slide-number">09 / 09</div>
+      <div class="top-section">
+        <span class="sub-caption">CONCLUSION</span>
+        <h1 class="title">Final Project Outcomes</h1>
+      </div>
+      <div class="content-area">
+        <div class="ppt-grid-2">
+          <div class="ppt-block">
+            <h3>Sales Performance Findings</h3>
+            <ul class="ppt-list">
+              <li><strong>Technology:</strong> Highest sales volume (~$827,455).</li>
+              <li><strong>Furniture:</strong> Second highest revenue (~$728,377).</li>
+              <li><strong>Office Supplies:</strong> Lowest comparative revenue (~$705,422).</li>
+            </ul>
+          </div>
+          <div class="ppt-block">
+            <h3>Pipeline Success</h3>
+            <ul class="ppt-list">
+              <li>Successfully mapped 35 distinct features into a single sparse vector.</li>
+              <li>Handled missing variables dynamically natively in PySpark.</li>
+              <li>Complete pipeline is ready for ML predictive modeling.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="nav-zone left" id="prevZone" aria-label="Previous slide"></div>
+    <div class="nav-zone right" id="nextZone" aria-label="Next slide"></div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function prevSlide() { showSlide(currentSlide - 1); }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') nextSlide();
+      else if (event.key === 'ArrowLeft') prevSlide();
+    });
+
+    document.getElementById('nextZone').addEventListener('click', nextSlide);
+    document.getElementById('prevZone').addEventListener('click', prevSlide);
+  </script>
+</body>
+</html>
